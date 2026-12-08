@@ -167,7 +167,9 @@ public class EagleFollowPathCommand extends Command {
     double currentError =
         currentPose.getTranslation().getDistance(targetState.pose.getTranslation());
 
-    if (timerRunning && currentError > stopErrorThreshold) { // pause timer when robot is too far from target state
+    if (timerRunning
+        && currentError
+            > stopErrorThreshold) { // pause timer when robot is too far from target state
       timer.stop();
       timerRunning = false;
     } else if (!timerRunning && currentError < resumeErrorThreshold) { // resume when back in range

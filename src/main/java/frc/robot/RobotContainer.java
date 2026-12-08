@@ -481,7 +481,8 @@ public class RobotContainer {
     controller.leftStick().onFalse(stopShoot());
 
     SmartDashboard.putData(
-        Commands.runOnce(() -> drivetrain.resetPose(new Pose2d(1, 2, new Rotation2d(0)))).withName("test"));
+        Commands.runOnce(() -> drivetrain.resetPose(new Pose2d(1, 2, new Rotation2d(0))))
+            .withName("test"));
   }
 
   public Command getAutonomousCommand() {
