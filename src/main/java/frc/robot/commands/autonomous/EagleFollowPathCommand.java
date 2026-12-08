@@ -185,9 +185,10 @@ public class EagleFollowPathCommand extends Command {
 
     DriveFeedforwards feedforwards = targetState.feedforwards;
 
+    // zero out feedforward if timer is paused
     if (!timerRunning) {
       feedforwards =
-          DriveFeedforwards.zeros(robotConfig.numModules); // zero out ff if timer is paused
+          DriveFeedforwards.zeros(robotConfig.numModules); 
     }
 
     double currentVel =
@@ -205,7 +206,8 @@ public class EagleFollowPathCommand extends Command {
         currentSpeeds.omegaRadiansPerSecond,
         targetSpeeds.omegaRadiansPerSecond);
 
-    output.accept(targetSpeeds, feedforwards); // pass ff here
+  // pass feedforward here
+    output.accept(targetSpeeds, feedforwards); 
 
     if (timerRunning) {
       eventScheduler.execute(currentTime);
