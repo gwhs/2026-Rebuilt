@@ -165,16 +165,14 @@ public class EagleFollowPathCommand extends Command {
     Pose2d currentPose = poseSupplier.get();
 
     double currentError =
-        currentPose.getTranslation().getDistance(targetState.pose.getTranslation()); 
+        currentPose.getTranslation().getDistance(targetState.pose.getTranslation());
 
-        // pause timer when robot is too far from target state
-    if (timerRunning
-        && currentError
-            > stopErrorThreshold) { 
+    // pause timer when robot is too far from target state
+    if (timerRunning && currentError > stopErrorThreshold) {
       timer.stop();
       timerRunning = false;
       // resume when back in range
-    } else if (!timerRunning && currentError < resumeErrorThreshold) { 
+    } else if (!timerRunning && currentError < resumeErrorThreshold) {
       timer.start();
       timerRunning = true;
     }
@@ -187,8 +185,7 @@ public class EagleFollowPathCommand extends Command {
 
     // zero out feedforward if timer is paused
     if (!timerRunning) {
-      feedforwards =
-          DriveFeedforwards.zeros(robotConfig.numModules); 
+      feedforwards = DriveFeedforwards.zeros(robotConfig.numModules);
     }
 
     double currentVel =
@@ -206,8 +203,8 @@ public class EagleFollowPathCommand extends Command {
         currentSpeeds.omegaRadiansPerSecond,
         targetSpeeds.omegaRadiansPerSecond);
 
-  // pass feedforward here
-    output.accept(targetSpeeds, feedforwards); 
+    // pass feedforward here
+    output.accept(targetSpeeds, feedforwards);
 
     if (timerRunning) {
       eventScheduler.execute(currentTime);
