@@ -605,7 +605,7 @@ public class SwerveSubsystem extends SwerveDrivetrain<TalonFX, TalonFX, CANcoder
         config,
         () -> DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red,
         0.5,
-        0.3, 
+        0.3,
         this);
   }
 }
